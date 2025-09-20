@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Program Loyalitas - Z & Y Dealer Mobil</title>
+    <link rel="stylesheet" href="styles/main.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <style>
+      .loyalty-hero {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+        padding: 4rem 0;
+        text-align: center;
+      }
+
+      .points-card {
+        background: white;
+        border-radius: var(--radius);
+        padding: 2rem;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        margin: 2rem auto;
+        max-width: 400px;
+      }
+
+      .points-display {
+        font-size: 3rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin: 1rem 0;
+      }
+
+      .tier-badge {
+        display: inline-block;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-weight: 600;
+        margin-bottom: 1rem;
+      }
+
+      .tier-silver {
+        background-color: #c0c0c0;
+        color: #333;
+      }
+
+      .tier-gold {
+        background-color: #ffd700;
+        color: #333;
+      }
+
+      .tier-platinum {
+        background-color: #e5e4e2;
+        color: #333;
+      }
+
+      .benefits-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin: 3rem 0;
+      }
+
+      .benefit-card {
+        background-color: var(--card);
+        border-radius: var(--radius);
+        padding: 2rem;
+        text-align: center;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+      }
+
+      .benefit-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .benefit-icon {
+        font-size: 3rem;
+        color: var(--secondary);
+        margin-bottom: 1rem;
+      }
+
+      .tier-comparison {
+        background-color: var(--muted);
+        padding: 3rem 0;
+      }
+
+      .comparison-table {
+        background-color: white;
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      .comparison-table table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      .comparison-table th,
+      .comparison-table td {
+        padding: 1rem;
+        text-align: center;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .comparison-table th {
+        background-color: var(--primary);
+        color: var(--primary-foreground);
+        font-weight: 600;
+      }
+
+      .comparison-table tr:nth-child(even) {
+        background-color: var(--muted);
+      }
+
+      .rewards-section {
+        padding: 4rem 0;
+      }
+
+      .reward-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem;
+        border: 2px solid var(--border);
+        border-radius: var(--radius);
+        margin-bottom: 1rem;
+        transition: all 0.3s ease;
+      }
+
+      .reward-item:hover {
+        border-color: var(--primary);
+        background-color: var(--muted);
+      }
+
+      .reward-image {
+        width: 80px;
+        height: 80px;
+        object-fit: cover;
+        border-radius: var(--radius);
+      }
+
+      .reward-info {
+        flex: 1;
+      }
+
+      .reward-points {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: var(--primary);
+      }
+
+      .progress-bar {
+        width: 100%;
+        height: 20px;
+        background-color: var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+        margin: 1rem 0;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--primary), var(--secondary));
+        transition: width 0.3s ease;
+      }
+
+      .login-prompt {
+        background-color: var(--card);
+        border-radius: var(--radius);
+        padding: 2rem;
+        text-align: center;
+        margin: 2rem 0;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      @media (max-width: 768px) {
+        .comparison-table {
+          overflow-x: auto;
+        }
+
+        .reward-item {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .points-display {
+          font-size: 2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <nav class="nav-container">
+        <a href="index.html" class="logo">Z & Y</a>
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="cars.html">Daftar Mobil</a></li>
+          <li><a href="reservation.html">Reservasi</a></li>
+          <li><a href="loyalty.html" class="active">Poin Loyalitas</a></li>
+          <li><a href="about.html">Tentang Kami</a></li>
+          <li><a href="contact.html">Kontak</a></li>
+        </ul>
+        <button class="mobile-menu-toggle" id="mobile-menu-toggle">
+          <i class="fas fa-bars"></i>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Hero Section -->
+      <section class="loyalty-hero">
+        <div class="container">
+          <h1 style="font-size: 3rem; margin-bottom: 1rem">
+            Program Loyalitas Z & Y
+          </h1>
+          <p style="font-size: 1.2rem; margin-bottom: 2rem">
+            Dapatkan poin setiap pembelian dan nikmati berbagai keuntungan
+            eksklusif
+          </p>
+
+          <!-- User Points Card -->
+          <div class="points-card" id="points-card">
+            <div class="tier-badge tier-silver" id="tier-badge">
+              Member Silver
+            </div>
+            <div class="points-display" id="points-display">2,450</div>
+            <p>Poin Anda</p>
+            <div class="progress-bar">
+              <div
+                class="progress-fill"
+                id="progress-fill"
+                style="width: 49%"
+              ></div>
+            </div>
+            <p style="font-size: 0.9rem; color: var(--muted-foreground)">
+              550 poin lagi untuk mencapai Gold
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Benefits Section -->
+      <section class="section">
+        <div class="container">
+          <h2
+            class="text-center mb-4"
+            style="font-size: 2.5rem; color: var(--primary)"
+          >
+            Keuntungan Member Z & Y
+          </h2>
+          <div class="benefits-grid">
+            <div class="benefit-card">
+              <i class="fas fa-coins benefit-icon"></i>
+              <h3>Kumpulkan Poin</h3>
+              <p>
+                Dapatkan 1 poin untuk setiap Rp 10.000 pembelian. Poin tidak
+                akan expired!
+              </p>
+            </div>
+
+            <div class="benefit-card">
+              <i class="fas fa-gift benefit-icon"></i>
+              <h3>Tukar Hadiah</h3>
+              <p>
+                Tukarkan poin Anda dengan berbagai hadiah menarik dan diskon
+                eksklusif.
+              </p>
+            </div>
+
+            <div class="benefit-card">
+              <i class="fas fa-star benefit-icon"></i>
+              <h3>Tier Eksklusif</h3>
+              <p>
+                Naik tier untuk mendapatkan benefit lebih besar dan layanan
+                prioritas.
+              </p>
+            </div>
+
+            <div class="benefit-card">
+              <i class="fas fa-birthday-cake benefit-icon"></i>
+              <h3>Bonus Ulang Tahun</h3>
+              <p>
+                Dapatkan bonus poin dan diskon spesial di bulan ulang tahun
+                Anda.
+              </p>
+            </div>
+
+            <div class="benefit-card">
+              <i class="fas fa-users benefit-icon"></i>
+              <h3>Referral Bonus</h3>
+              <p>
+                Ajak teman dan dapatkan bonus poin untuk setiap referral yang
+                berhasil.
+              </p>
+            </div>
+
+            <div class="benefit-card">
+              <i class="fas fa-calendar-check benefit-icon"></i>
+              <h3>Event Eksklusif</h3>
+              <p>
+                Akses prioritas ke event dan peluncuran produk terbaru dari Z &
+                Y.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tier Comparison -->
+      <section class="tier-comparison">
+        <div class="container">
+          <h2
+            class="text-center mb-4"
+            style="font-size: 2.5rem; color: var(--primary)"
+          >
+            Perbandingan Tier Member
+          </h2>
+          <div class="comparison-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Benefit</th>
+                  <th>Silver<br /><small>(0 - 2.999 poin)</small></th>
+                  <th>Gold<br /><small>(3.000 - 9.999 poin)</small></th>
+                  <th>Platinum<br /><small>(10.000+ poin)</small></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Poin per Pembelian</strong></td>
+                  <td>1 poin / Rp 10.000</td>
+                  <td>1.5 poin / Rp 10.000</td>
+                  <td>2 poin / Rp 10.000</td>
+                </tr>
+                <tr>
+                  <td><strong>Diskon Member</strong></td>
+                  <td>5%</td>
+                  <td>10%</td>
+                  <td>15%</td>
+                </tr>
+                <tr>
+                  <td><strong>Bonus Ulang Tahun</strong></td>
+                  <td>500 poin</td>
+                  <td>1.000 poin</td>
+                  <td>2.000 poin</td>
+                </tr>
+                <tr>
+                  <td><strong>Test Drive Gratis</strong></td>
+                  <td>1x per tahun</td>
+                  <td>3x per tahun</td>
+                  <td>Unlimited</td>
+                </tr>
+                <tr>
+                  <td><strong>Layanan Prioritas</strong></td>
+                  <td>-</td>
+                  <td>
+                    <i class="fas fa-check" style="color: var(--secondary)"></i>
+                  </td>
+                  <td>
+                    <i class="fas fa-check" style="color: var(--secondary)"></i>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Personal Sales Consultant</strong></td>
+                  <td>-</td>
+                  <td>-</td>
+                  <td>
+                    <i class="fas fa-check" style="color: var(--secondary)"></i>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Rewards Section -->
+      <section class="rewards-section">
+        <div class="container">
+          <h2
+            class="text-center mb-4"
+            style="font-size: 2.5rem; color: var(--primary)"
+          >
+            Tukar Poin Anda
+          </h2>
+
+          <div class="grid grid-2">
+            <div>
+              <h3 style="color: var(--primary); margin-bottom: 2rem">
+                Diskon & Voucher
+              </h3>
+
+              <div class="reward-item">
+                <img
+                  src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80"
+                  alt="Voucher Service"
+                  class="reward-image"
+                />
+                <div class="reward-info">
+                  <h4>Voucher Service Gratis</h4>
+                  <p>Service berkala gratis untuk mobil Anda</p>
+                  <div class="reward-points">500 Poin</div>
+                </div>
+                <button
+                  class="btn btn-primary btn-small"
+                  onclick="redeemReward('service-voucher', 500)"
+                >
+                  Tukar
+                </button>
+              </div>
+
+              <div class="reward-item">
+                <img
+                  src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80"
+                  alt="Diskon Aksesoris"
+                  class="reward-image"
+                />
+                <div class="reward-info">
+                  <h4>Diskon Aksesoris 20%</h4>
+                  <p>Diskon untuk semua aksesoris mobil</p>
+                  <div class="reward-points">750 Poin</div>
+                </div>
+                <button
+                  class="btn btn-primary btn-small"
+                  onclick="redeemReward('accessory-discount', 750)"
+                >
+                  Tukar
+                </button>
+              </div>
+
+              <div class="reward-item">
+                <img
+                  src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80"
+                  alt="Diskon Pembelian"
+                  class="reward-image"
+                />
+                <div class="reward-info">
+                  <h4>Diskon Pembelian Mobil</h4>
+                  <p>Potongan harga untuk pembelian mobil baru</p>
+                  <div class="reward-points">2.000 Poin</div>
+                </div>
+                <button
+                  class="btn btn-primary btn-small"
+                  onclick="redeemReward('car-discount', 2000)"
+                >
+                  Tukar
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <h3 style="color: var(--primary); margin-bottom: 2rem">
+                Hadiah Eksklusif
+              </h3>
+
+              <div class="reward-item">
+                <img
+                  src="https://images.unsplash.com/photo-1434056886845-dac89ffe9b56?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80"
+                  alt="Merchandise"
+                  class="reward-image"
+                />
+                <div class="reward-info">
+                  <h4>Merchandise Z & Y</h4>
+                  <p>Kaos, topi, dan merchandise eksklusif</p>
+                  <div class="reward-points">300 Poin</div>
+                </div>
+                <button
+                  class="btn btn-primary btn-small"
+                  onclick="redeemReward('merchandise', 300)"
+                >
+                  Tukar
+                </button>
+              </div>
+
+              <div class="reward-item">
+                <img
+                  src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80"
+                  alt="Car Care Kit"
+                  class="reward-image"
+                />
+                <div class="reward-info">
+                  <h4>Car Care Kit Premium</h4>
+                  <p>Set lengkap perawatan mobil premium</p>
+                  <div class="reward-points">1.200 Poin</div>
+                </div>
+                <button
+                  class="btn btn-primary btn-small"
+                  onclick="redeemReward('car-care-kit', 1200)"
+                >
+                  Tukar
+                </button>
+              </div>
+
+              <div class="reward-item">
+                <img
+                  src="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80"
+                  alt="Gadget"
+                  class="reward-image"
+                />
+                <div class="reward-info">
+                  <h4>Gadget Otomotif</h4>
+                  <p>Dashcam, charger wireless, dan gadget lainnya</p>
+                  <div class="reward-points">1.800 Poin</div>
+                </div>
+                <button
+                  class="btn btn-primary btn-small"
+                  onclick="redeemReward('gadget', 1800)"
+                >
+                  Tukar
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How to Earn Points -->
+      <section class="section" style="background-color: var(--muted)">
+        <div class="container">
+          <h2
+            class="text-center mb-4"
+            style="font-size: 2.5rem; color: var(--primary)"
+          >
+            Cara Mendapatkan Poin
+          </h2>
+          <div class="grid grid-3">
+            <div class="text-center">
+              <i
+                class="fas fa-shopping-cart"
+                style="
+                  font-size: 3rem;
+                  color: var(--secondary);
+                  margin-bottom: 1rem;
+                "
+              ></i>
+              <h3>Pembelian Mobil</h3>
+              <p>
+                Dapatkan poin besar untuk setiap pembelian mobil baru atau bekas
+                di Z & Y.
+              </p>
+            </div>
+
+            <div class="text-center">
+              <i
+                class="fas fa-tools"
+                style="
+                  font-size: 3rem;
+                  color: var(--secondary);
+                  margin-bottom: 1rem;
+                "
+              ></i>
+              <h3>Service Berkala</h3>
+              <p>
+                Kumpulkan poin setiap kali melakukan service di bengkel resmi Z
+                & Y.
+              </p>
+            </div>
+
+            <div class="text-center">
+              <i
+                class="fas fa-user-friends"
+                style="
+                  font-size: 3rem;
+                  color: var(--secondary);
+                  margin-bottom: 1rem;
+                "
+              ></i>
+              <h3>Referral Teman</h3>
+              <p>
+                Ajak teman untuk bergabung dan dapatkan bonus poin untuk setiap
+                referral.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>Z & Y Dealer Mobil</h3>
+            <p>
+              Dealer mobil terpercaya dengan pengalaman lebih dari 15 tahun
+              melayani kebutuhan otomotif Anda.
+            </p>
+          </div>
+
+          <div class="footer-section">
+            <h3>Layanan Kami</h3>
+            <a href="cars.html">Penjualan Mobil Baru</a>
+            <a href="cars.html">Mobil Bekas Berkualitas</a>
+            <a href="reservation.html">Test Drive</a>
+            <a href="contact.html">Konsultasi Kredit</a>
+          </div>
+
+          <div class="footer-section">
+            <h3>Kontak</h3>
+            <p>
+              <i class="fas fa-map-marker-alt"></i> Jl. Sudirman No. 123,
+              Jakarta Pusat
+            </p>
+            <p><i class="fas fa-phone"></i> (021) 1234-5678</p>
+            <p><i class="fas fa-envelope"></i> info@zydealermobil.com</p>
+          </div>
+
+          <div class="footer-section">
+            <h3>Ikuti Kami</h3>
+            <div style="display: flex; gap: 1rem">
+              <a href="#" style="color: var(--secondary); font-size: 1.5rem"
+                ><i class="fab fa-facebook"></i
+              ></a>
+              <a href="#" style="color: var(--secondary); font-size: 1.5rem"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a href="#" style="color: var(--secondary); font-size: 1.5rem"
+                ><i class="fab fa-youtube"></i
+              ></a>
+              <a href="#" style="color: var(--secondary); font-size: 1.5rem"
+                ><i class="fab fa-tiktok"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>
+            &copy; 2024 Z & Y Dealer Mobil. Semua hak dilindungi undang-undang.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a
+      href="https://wa.me/6281234567890?text=Halo%20Z%26Y%2C%20saya%20ingin%20tahu%20tentang%20program%20loyalitas"
+      class="whatsapp-float"
+      target="_blank"
+    >
+      <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+    <script src="js/loyalty.js"></script>
+  </body>
+</html>

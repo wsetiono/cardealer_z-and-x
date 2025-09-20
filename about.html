@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tentang Kami - Z & Y Dealer Mobil</title>
+    <link rel="stylesheet" href="styles/main.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <style>
+      .about-hero {
+        background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+          url("https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80");
+        background-size: cover;
+        background-position: center;
+        height: 60vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: white;
+      }
+
+      .timeline {
+        position: relative;
+        padding: 2rem 0;
+      }
+
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background-color: var(--primary);
+        transform: translateX(-50%);
+      }
+
+      .timeline-item {
+        position: relative;
+        margin-bottom: 3rem;
+        width: 50%;
+      }
+
+      .timeline-item:nth-child(odd) {
+        left: 0;
+        padding-right: 2rem;
+        text-align: right;
+      }
+
+      .timeline-item:nth-child(even) {
+        left: 50%;
+        padding-left: 2rem;
+        text-align: left;
+      }
+
+      .timeline-item::before {
+        content: "";
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background-color: var(--secondary);
+        border: 3px solid var(--primary);
+        border-radius: 50%;
+        top: 0;
+      }
+
+      .timeline-item:nth-child(odd)::before {
+        right: -11px;
+      }
+
+      .timeline-item:nth-child(even)::before {
+        left: -11px;
+      }
+
+      .timeline-content {
+        background-color: var(--card);
+        padding: 1.5rem;
+        border-radius: var(--radius);
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      .timeline-year {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 0.5rem;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+        margin: 3rem 0;
+      }
+
+      .stat-card {
+        text-align: center;
+        padding: 2rem;
+        background-color: var(--card);
+        border-radius: var(--radius);
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      .stat-number {
+        font-size: 3rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 0.5rem;
+      }
+
+      .team-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin: 3rem 0;
+      }
+
+      .team-member {
+        text-align: center;
+        background-color: var(--card);
+        border-radius: var(--radius);
+        padding: 2rem;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+      }
+
+      .team-member:hover {
+        transform: translateY(-5px);
+      }
+
+      .team-photo {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin: 0 auto 1rem;
+        border: 4px solid var(--secondary);
+      }
+
+      .values-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin: 3rem 0;
+      }
+
+      .value-card {
+        background-color: var(--card);
+        border-radius: var(--radius);
+        padding: 2rem;
+        text-align: center;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      .value-icon {
+        font-size: 3rem;
+        color: var(--secondary);
+        margin-bottom: 1rem;
+      }
+
+      @media (max-width: 768px) {
+        .timeline::before {
+          left: 20px;
+        }
+
+        .timeline-item {
+          width: 100%;
+          left: 0 !important;
+          padding-left: 3rem !important;
+          padding-right: 0 !important;
+          text-align: left !important;
+        }
+
+        .timeline-item::before {
+          left: 9px !important;
+          right: auto !important;
+        }
+
+        .about-hero h1 {
+          font-size: 2rem !important;
+        }
+
+        .stat-number {
+          font-size: 2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <nav class="nav-container">
+        <a href="index.html" class="logo">Z & Y</a>
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="cars.html">Daftar Mobil</a></li>
+          <li><a href="reservation.html">Reservasi</a></li>
+          <li><a href="loyalty.html">Poin Loyalitas</a></li>
+          <li><a href="about.html" class="active">Tentang Kami</a></li>
+          <li><a href="contact.html">Kontak</a></li>
+        </ul>
+        <button class="mobile-menu-toggle" id="mobile-menu-toggle">
+          <i class="fas fa-bars"></i>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Hero Section -->
+      <section class="about-hero">
+        <div class="container">
+          <h1 style="font-size: 3rem; margin-bottom: 1rem">Tentang Z & Y</h1>
+          <p style="font-size: 1.2rem">
+            Lebih dari 15 tahun melayani kebutuhan otomotif Indonesia dengan
+            dedikasi dan profesionalisme
+          </p>
+        </div>
+      </section>
+
+      <!-- Company Story -->
+      <section class="section">
+        <div class="container">
+          <div class="grid grid-2" style="align-items: center; gap: 3rem">
+            <div>
+              <h2
+                style="
+                  font-size: 2.5rem;
+                  color: var(--primary);
+                  margin-bottom: 2rem;
+                "
+              >
+                Cerita Kami
+              </h2>
+              <p
+                style="
+                  font-size: 1.1rem;
+                  line-height: 1.8;
+                  margin-bottom: 1.5rem;
+                "
+              >
+                Z & Y Dealer Mobil didirikan pada tahun 2009 dengan visi menjadi
+                dealer mobil terpercaya yang memberikan pelayanan terbaik bagi
+                pelanggan. Dimulai dari showroom kecil dengan 5 karyawan, kini
+                kami telah berkembang menjadi salah satu dealer terbesar di
+                Indonesia.
+              </p>
+              <p
+                style="
+                  font-size: 1.1rem;
+                  line-height: 1.8;
+                  margin-bottom: 1.5rem;
+                "
+              >
+                Komitmen kami adalah memberikan pengalaman terbaik dalam setiap
+                transaksi, mulai dari konsultasi, pembelian, hingga layanan
+                purna jual. Kepercayaan pelanggan adalah aset terbesar kami.
+              </p>
+              <p style="font-size: 1.1rem; line-height: 1.8">
+                Dengan tim profesional dan berpengalaman, kami terus berinovasi
+                untuk memberikan solusi otomotif terbaik bagi setiap kebutuhan
+                Anda.
+              </p>
+            </div>
+            <div>
+              <img
+                src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                alt="Z & Y Showroom"
+                style="
+                  width: 100%;
+                  border-radius: var(--radius);
+                  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+                "
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Company Statistics -->
+      <section class="section" style="background-color: var(--muted)">
+        <div class="container">
+          <h2
+            class="text-center mb-4"
+            style="font-size: 2.5rem; color: var(--primary)"
+          >
+            Pencapaian Kami
+          </h2>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-number" data-target="15000">0</div>
+              <h3>Mobil Terjual</h3>
+              <p>Kepercayaan ribuan pelanggan</p>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-number" data-target="15">0</div>
+              <h3>Tahun Pengalaman</h3>
+              <p>Melayani dengan dedikasi</p>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-number" data-target="50">0</div>
+              <h3>Tim Profesional</h3>
+              <p>Siap melayani Anda</p>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-number" data-target="98">0</div>
+              <h3>Kepuasan Pelanggan</h3>
+              <p>Rating dari survey pelanggan</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Company Timeline -->
+      <section class="section">
+        <div class="container">
+          <h2
+            class="text-center mb-4"
+            style="font-size: 2.5rem; color: var(--primary)"
+          >
+            Perjalanan Kami
+          </h2>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-content">
+                <div class="timeline-year">2009</div>
+                <h3>Pendirian Z & Y</h3>
+                <p>
+                  Memulai bisnis dengan showroom kecil dan 5 karyawan di Jakarta
+                  Selatan.
+                </p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-content">
+                <div class="timeline-year">2012</div>
+                <h3>Ekspansi Pertama</h3>
+                <p>
+                  Membuka cabang kedua di Jakarta Utara dan menambah layanan
+                  bengkel resmi.
+                </p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-content">
+                <div class="timeline-year">2015</div>
+                <h3>Sertifikasi ISO</h3>
+                <p>
+                  Meraih sertifikasi ISO 9001:2015 untuk standar kualitas
+                  pelayanan.
+                </p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-content">
+                <div class="timeline-year">2018</div>
+                <h3>Program Loyalitas</h3>
+                <p>
+                  Meluncurkan program loyalitas untuk memberikan nilai lebih
+                  bagi pelanggan.
+                </p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-content">
+                <div class="timeline-year">2021</div>
+                <h3>Transformasi Digital</h3>
+                <p>
+                  Menghadirkan platform online untuk kemudahan reservasi dan
+                  konsultasi.
+                </p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-content">
+                <div class="timeline-year">2024</div>
+                <h3>Masa Depan</h3>
+                <p>
+                  Terus berinovasi dengan teknologi terdepan untuk pelayanan
+                  yang lebih baik.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Company Values -->
+      <section class="section" style="background-color: var(--muted)">
+        <div class="container">
+          <h2
+            class="text-center mb-4"
+            style="font-size: 2.5rem; color: var(--primary)"
+          >
+            Nilai-Nilai Kami
+          </h2>
+          <div class="values-grid">
+            <div class="value-card">
+              <i class="fas fa-heart value-icon"></i>
+              <h3>Integritas</h3>
+              <p>
+                Kami berkomitmen untuk selalu jujur dan transparan dalam setiap
+                transaksi dengan pelanggan.
+              </p>
+            </div>
+
+            <div class="value-card">
+              <i class="fas fa-star value-icon"></i>
+              <h3>Kualitas</h3>
+              <p>
+                Memberikan produk dan layanan berkualitas tinggi yang melampaui
+                ekspektasi pelanggan.
+              </p>
+            </div>
+
+            <div class="value-card">
+              <i class="fas fa-users value-icon"></i>
+              <h3>Pelayanan Prima</h3>
+              <p>
+                Mengutamakan kepuasan pelanggan dengan pelayanan yang ramah dan
+                profesional.
+              </p>
+            </div>
+
+            <div class="value-card">
+              <i class="fas fa-lightbulb value-icon"></i>
+              <h3>Inovasi</h3>
+              <p>
+                Terus berinovasi dan mengadopsi teknologi terbaru untuk
+                kemudahan pelanggan.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Leadership Team -->
+      <section class="section">
+        <div class="container">
+          <h2
+            class="text-center mb-4"
+            style="font-size: 2.5rem; color: var(--primary)"
+          >
+            Tim Kepemimpinan
+          </h2>
+          <div class="team-grid">
+            <div class="team-member">
+              <img
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80"
+                alt="CEO"
+                class="team-photo"
+              />
+              <h3>Budi Santoso</h3>
+              <p
+                style="
+                  color: var(--primary);
+                  font-weight: 600;
+                  margin-bottom: 1rem;
+                "
+              >
+                Chief Executive Officer
+              </p>
+              <p>
+                Dengan pengalaman 20 tahun di industri otomotif, Budi memimpin Z
+                & Y menuju visi menjadi dealer terdepan di Indonesia.
+              </p>
+            </div>
+
+            <div class="team-member">
+              <img
+                src="https://images.unsplash.com/photo-1494790108755-2616c6d4e6e8?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80"
+                alt="COO"
+                class="team-photo"
+              />
+              <h3>Sari Wijaya</h3>
+              <p
+                style="
+                  color: var(--primary);
+                  font-weight: 600;
+                  margin-bottom: 1rem;
+                "
+              >
+                Chief Operating Officer
+              </p>
+              <p>
+                Sari bertanggung jawab atas operasional harian dan memastikan
+                standar kualitas pelayanan tetap terjaga.
+              </p>
+            </div>
+
+            <div class="team-member">
+              <img
+                src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80"
+                alt="Sales Director"
+                class="team-photo"
+              />
+              <h3>Ahmad Rahman</h3>
+              <p
+                style="
+                  color: var(--primary);
+                  font-weight: 600;
+                  margin-bottom: 1rem;
+                "
+              >
+                Sales Director
+              </p>
+              <p>
+                Ahmad memimpin tim sales dengan strategi inovatif untuk
+                memberikan pengalaman terbaik bagi setiap pelanggan.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>Z & Y Dealer Mobil</h3>
+            <p>
+              Dealer mobil terpercaya dengan pengalaman lebih dari 15 tahun
+              melayani kebutuhan otomotif Anda.
+            </p>
+          </div>
+
+          <div class="footer-section">
+            <h3>Layanan Kami</h3>
+            <a href="cars.html">Penjualan Mobil Baru</a>
+            <a href="cars.html">Mobil Bekas Berkualitas</a>
+            <a href="reservation.html">Test Drive</a>
+            <a href="contact.html">Konsultasi Kredit</a>
+          </div>
+
+          <div class="footer-section">
+            <h3>Kontak</h3>
+            <p>
+              <i class="fas fa-map-marker-alt"></i> Jl. Sudirman No. 123,
+              Jakarta Pusat
+            </p>
+            <p><i class="fas fa-phone"></i> (021) 1234-5678</p>
+            <p><i class="fas fa-envelope"></i> info@zydealermobil.com</p>
+          </div>
+
+          <div class="footer-section">
+            <h3>Ikuti Kami</h3>
+            <div style="display: flex; gap: 1rem">
+              <a href="#" style="color: var(--secondary); font-size: 1.5rem"
+                ><i class="fab fa-facebook"></i
+              ></a>
+              <a href="#" style="color: var(--secondary); font-size: 1.5rem"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a href="#" style="color: var(--secondary); font-size: 1.5rem"
+                ><i class="fab fa-youtube"></i
+              ></a>
+              <a href="#" style="color: var(--secondary); font-size: 1.5rem"
+                ><i class="fab fa-tiktok"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>
+            &copy; 2024 Z & Y Dealer Mobil. Semua hak dilindungi undang-undang.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a
+      href="https://wa.me/6281234567890?text=Halo%20Z%26Y%2C%20saya%20ingin%20tahu%20lebih%20lanjut%20tentang%20perusahaan%20Anda"
+      class="whatsapp-float"
+      target="_blank"
+    >
+      <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+    <script src="js/about.js"></script>
+  </body>
+</html>

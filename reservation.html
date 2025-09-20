@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reservasi - Z & Y Dealer Mobil</title>
+    <link rel="stylesheet" href="styles/main.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <style>
+      .reservation-container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 2rem;
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: var(--foreground);
+      }
+
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        width: 100%;
+        padding: 0.75rem;
+        border: 2px solid var(--border);
+        border-radius: var(--radius);
+        font-family: inherit;
+        font-size: 1rem;
+        transition: border-color 0.3s ease;
+      }
+
+      .form-group input:focus,
+      .form-group select:focus,
+      .form-group textarea:focus {
+        outline: none;
+        border-color: var(--primary);
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+
+      .reservation-summary {
+        background-color: var(--card);
+        padding: 2rem;
+        border-radius: var(--radius);
+        margin-bottom: 2rem;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      .car-preview {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+        margin-bottom: 1rem;
+      }
+
+      .car-preview img {
+        width: 100px;
+        height: 70px;
+        object-fit: cover;
+        border-radius: var(--radius);
+      }
+
+      .service-options {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .service-card {
+        border: 2px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1rem;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .service-card:hover,
+      .service-card.selected {
+        border-color: var(--primary);
+        background-color: var(--muted);
+      }
+
+      .service-card i {
+        font-size: 2rem;
+        color: var(--secondary);
+        margin-bottom: 0.5rem;
+      }
+
+      .progress-steps {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 2rem;
+        position: relative;
+      }
+
+      .progress-steps::before {
+        content: "";
+        position: absolute;
+        top: 20px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background-color: var(--border);
+        z-index: 1;
+      }
+
+      .progress-line {
+        position: absolute;
+        top: 20px;
+        left: 0;
+        height: 2px;
+        background-color: var(--primary);
+        z-index: 2;
+        transition: width 0.3s ease;
+      }
+
+      .step {
+        background-color: var(--background);
+        border: 2px solid var(--border);
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        z-index: 3;
+        position: relative;
+      }
+
+      .step.active {
+        border-color: var(--primary);
+        background-color: var(--primary);
+        color: var(--primary-foreground);
+      }
+
+      .step.completed {
+        border-color: var(--secondary);
+        background-color: var(--secondary);
+        color: var(--secondary-foreground);
+      }
+
+      .form-section {
+        display: none;
+      }
+
+      .form-section.active {
+        display: block;
+      }
+
+      .navigation-buttons {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 2rem;
+      }
+
+      @media (max-width: 768px) {
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+
+        .car-preview {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .progress-steps {
+          flex-wrap: wrap;
+          gap: 1rem;
+        }
+
+        .navigation-buttons {
+          flex-direction: column;
+          gap: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <nav class="nav-container">
+        <a href="index.html" class="logo">Z & Y</a>
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="cars.html">Daftar Mobil</a></li>
+          <li><a href="reservation.html" class="active">Reservasi</a></li>
+          <li><a href="loyalty.html">Poin Loyalitas</a></li>
+          <li><a href="about.html">Tentang Kami</a></li>
+          <li><a href="contact.html">Kontak</a></li>
+        </ul>
+        <button class="mobile-menu-toggle" id="mobile-menu-toggle">
+          <i class="fas fa-bars"></i>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Page Header -->
+      <section
+        class="section text-center"
+        style="background-color: var(--muted); padding: 2rem 0"
+      >
+        <div class="container">
+          <h1
+            style="font-size: 3rem; color: var(--primary); margin-bottom: 1rem"
+          >
+            Reservasi Mobil
+          </h1>
+          <p style="font-size: 1.2rem; color: var(--muted-foreground)">
+            Isi formulir di bawah untuk melakukan reservasi atau test drive
+          </p>
+        </div>
+      </section>
+
+      <!-- Reservation Form -->
+      <section class="section">
+        <div class="reservation-container">
+          <!-- Progress Steps -->
+          <div class="progress-steps">
+            <div class="progress-line" id="progress-line"></div>
+            <div class="step active" data-step="1">1</div>
+            <div class="step" data-step="2">2</div>
+            <div class="step" data-step="3">3</div>
+            <div class="step" data-step="4">4</div>
+          </div>
+
+          <form id="reservation-form">
+            <!-- Step 1: Service Selection -->
+            <div class="form-section active" data-section="1">
+              <h2
+                style="
+                  color: var(--primary);
+                  margin-bottom: 2rem;
+                  text-align: center;
+                "
+              >
+                Pilih Layanan
+              </h2>
+              <div class="service-options">
+                <div class="service-card" data-service="test-drive">
+                  <i class="fas fa-car"></i>
+                  <h3>Test Drive</h3>
+                  <p>Coba mobil impian Anda sebelum membeli</p>
+                </div>
+                <div class="service-card" data-service="consultation">
+                  <i class="fas fa-handshake"></i>
+                  <h3>Konsultasi</h3>
+                  <p>Diskusi dengan sales expert kami</p>
+                </div>
+                <div class="service-card" data-service="purchase">
+                  <i class="fas fa-shopping-cart"></i>
+                  <h3>Pembelian</h3>
+                  <p>Proses pembelian langsung</p>
+                </div>
+              </div>
+              <input
+                type="hidden"
+                id="selected-service"
+                name="service"
+                required
+              />
+            </div>
+
+            <!-- Step 2: Car Selection -->
+            <div class="form-section" data-section="2">
+              <h2
+                style="
+                  color: var(--primary);
+                  margin-bottom: 2rem;
+                  text-align: center;
+                "
+              >
+                Pilih Mobil
+              </h2>
+              <div class="form-group">
+                <label for="car-brand">Merek Mobil</label>
+                <select id="car-brand" name="car-brand" required>
+                  <option value="">Pilih Merek</option>
+                  <option value="honda">Honda</option>
+                  <option value="toyota">Toyota</option>
+                  <option value="bmw">BMW</option>
+                  <option value="porsche">Porsche</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="car-model">Model Mobil</label>
+                <select id="car-model" name="car-model" required>
+                  <option value="">Pilih Model</option>
+                </select>
+              </div>
+              <div
+                class="reservation-summary"
+                id="car-summary"
+                style="display: none"
+              >
+                <h3 style="color: var(--primary); margin-bottom: 1rem">
+                  Mobil Pilihan Anda
+                </h3>
+                <div class="car-preview" id="car-preview"></div>
+              </div>
+            </div>
+
+            <!-- Step 3: Personal Information -->
+            <div class="form-section" data-section="3">
+              <h2
+                style="
+                  color: var(--primary);
+                  margin-bottom: 2rem;
+                  text-align: center;
+                "
+              >
+                Informasi Pribadi
+              </h2>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="full-name">Nama Lengkap *</label>
+                  <input type="text" id="full-name" name="full-name" required />
+                </div>
+                <div class="form-group">
+                  <label for="phone">Nomor Telepon *</label>
+                  <input type="tel" id="phone" name="phone" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="email">Email *</label>
+                <input type="email" id="email" name="email" required />
+              </div>
+              <div class="form-group">
+                <label for="address">Alamat</label>
+                <textarea
+                  id="address"
+                  name="address"
+                  rows="3"
+                  placeholder="Alamat lengkap Anda"
+                ></textarea>
+              </div>
+            </div>
+
+            <!-- Step 4: Schedule & Confirmation -->
+            <div class="form-section" data-section="4">
+              <h2
+                style="
+                  color: var(--primary);
+                  margin-bottom: 2rem;
+                  text-align: center;
+                "
+              >
+                Jadwal & Konfirmasi
+              </h2>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="preferred-date">Tanggal Pilihan *</label>
+                  <input
+                    type="date"
+                    id="preferred-date"
+                    name="preferred-date"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="preferred-time">Waktu Pilihan *</label>
+                  <select id="preferred-time" name="preferred-time" required>
+                    <option value="">Pilih Waktu</option>
+                    <option value="09:00">09:00 WIB</option>
+                    <option value="10:00">10:00 WIB</option>
+                    <option value="11:00">11:00 WIB</option>
+                    <option value="13:00">13:00 WIB</option>
+                    <option value="14:00">14:00 WIB</option>
+                    <option value="15:00">15:00 WIB</option>
+                    <option value="16:00">16:00 WIB</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="notes">Catatan Tambahan</label>
+                <textarea
+                  id="notes"
+                  name="notes"
+                  rows="4"
+                  placeholder="Ada pertanyaan khusus atau permintaan?"
+                ></textarea>
+              </div>
+
+              <!-- Reservation Summary -->
+              <div class="reservation-summary">
+                <h3 style="color: var(--primary); margin-bottom: 1rem">
+                  Ringkasan Reservasi
+                </h3>
+                <div id="reservation-summary-content"></div>
+              </div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="navigation-buttons">
+              <button
+                type="button"
+                id="prev-btn"
+                class="btn btn-secondary"
+                style="display: none"
+              >
+                <i class="fas fa-arrow-left"></i> Sebelumnya
+              </button>
+              <button type="button" id="next-btn" class="btn btn-primary">
+                Selanjutnya <i class="fas fa-arrow-right"></i>
+              </button>
+              <button
+                type="submit"
+                id="submit-btn"
+                class="btn btn-primary"
+                style="display: none"
+              >
+                <i class="fas fa-check"></i> Kirim Reservasi
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>Z & Y Dealer Mobil</h3>
+            <p>
+              Dealer mobil terpercaya dengan pengalaman lebih dari 15 tahun
+              melayani kebutuhan otomotif Anda.
+            </p>
+          </div>
+
+          <div class="footer-section">
+            <h3>Layanan Kami</h3>
+            <a href="cars.html">Penjualan Mobil Baru</a>
+            <a href="cars.html">Mobil Bekas Berkualitas</a>
+            <a href="reservation.html">Test Drive</a>
+            <a href="contact.html">Konsultasi Kredit</a>
+          </div>
+
+          <div class="footer-section">
+            <h3>Kontak</h3>
+            <p>
+              <i class="fas fa-map-marker-alt"></i> Jl. Sudirman No. 123,
+              Jakarta Pusat
+            </p>
+            <p><i class="fas fa-phone"></i> (021) 1234-5678</p>
+            <p><i class="fas fa-envelope"></i> info@zydealermobil.com</p>
+          </div>
+
+          <div class="footer-section">
+            <h3>Ikuti Kami</h3>
+            <div style="display: flex; gap: 1rem">
+              <a href="#" style="color: var(--secondary); font-size: 1.5rem"
+                ><i class="fab fa-facebook"></i
+              ></a>
+              <a href="#" style="color: var(--secondary); font-size: 1.5rem"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a href="#" style="color: var(--secondary); font-size: 1.5rem"
+                ><i class="fab fa-youtube"></i
+              ></a>
+              <a href="#" style="color: var(--secondary); font-size: 1.5rem"
+                ><i class="fab fa-tiktok"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>
+            &copy; 2024 Z & Y Dealer Mobil. Semua hak dilindungi undang-undang.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a
+      href="https://wa.me/6281234567890?text=Halo%20Z%26Y%2C%20saya%20ingin%20melakukan%20reservasi"
+      class="whatsapp-float"
+      target="_blank"
+    >
+      <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+    <script src="js/reservation.js"></script>
+  </body>
+</html>

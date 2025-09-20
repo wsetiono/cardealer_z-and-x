@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Z & Y - Dealer Mobil Terpercaya</title>
+    <link rel="stylesheet" href="styles/main.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <nav class="nav-container">
+        <a href="index.html" class="logo">Z & Y</a>
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="index.html" class="active">Beranda</a></li>
+          <li><a href="cars.html">Daftar Mobil</a></li>
+          <li><a href="reservation.html">Reservasi</a></li>
+          <li><a href="loyalty.html">Poin Loyalitas</a></li>
+          <li><a href="about.html">Tentang Kami</a></li>
+          <li><a href="contact.html">Kontak</a></li>
+        </ul>
+        <button class="mobile-menu-toggle" id="mobile-menu-toggle">
+          <i class="fas fa-bars"></i>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Hero Section -->
+      <section
+        class="hero"
+        style="
+          background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+            url('https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+          background-size: cover;
+          background-position: center;
+          height: 100vh;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          text-align: center;
+          color: white;
+        "
+      >
+        <div class="hero-content">
+          <h1
+            style="
+              font-size: 3.5rem;
+              margin-bottom: 1rem;
+              text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            "
+          >
+            Selamat Datang di Z & Y
+          </h1>
+          <p
+            style="
+              font-size: 1.5rem;
+              margin-bottom: 2rem;
+              text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+            "
+          >
+            Dealer Mobil Terpercaya dengan Koleksi Terlengkap
+          </p>
+
+          <!-- Promo Banner -->
+          <div
+            style="
+              background-color: var(--secondary);
+              color: var(--secondary-foreground);
+              padding: 1rem 2rem;
+              border-radius: var(--radius);
+              margin-bottom: 2rem;
+              display: inline-block;
+              font-weight: 600;
+              font-size: 1.2rem;
+            "
+          >
+            <i class="fas fa-fire"></i> DISKON HINGGA 50 JUTA!
+            <i class="fas fa-fire"></i>
+          </div>
+
+          <div>
+            <a
+              href="cars.html"
+              class="btn btn-primary"
+              style="margin-right: 1rem; font-size: 1.1rem; padding: 15px 30px"
+              >Lihat Koleksi Mobil</a
+            >
+            <a
+              href="reservation.html"
+              class="btn btn-secondary"
+              style="font-size: 1.1rem; padding: 15px 30px"
+              >Reservasi Sekarang</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Cars Section -->
+      <section class="section">
+        <div class="container">
+          <h2
+            class="text-center mb-4"
+            style="font-size: 2.5rem; color: var(--primary)"
+          >
+            Mobil Pilihan Terbaik
+          </h2>
+          <div class="grid grid-3">
+            <div class="card">
+              <img
+                src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                alt="Honda Civic"
+                style="
+                  width: 100%;
+                  height: 200px;
+                  object-fit: cover;
+                  border-radius: var(--radius);
+                  margin-bottom: 1rem;
+                "
+              />
+              <h3>Honda Civic</h3>
+              <p>Sedan mewah dengan performa tinggi dan teknologi canggih.</p>
+              <p
+                style="
+                  font-size: 1.5rem;
+                  font-weight: 700;
+                  color: var(--primary);
+                  margin: 1rem 0;
+                "
+              >
+                Rp 450.000.000
+              </p>
+              <a href="cars.html" class="btn btn-primary">Lihat Detail</a>
+            </div>
+
+            <div class="card">
+              <img
+                src="https://images.unsplash.com/photo-1494976688153-ca3ce29d8df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                alt="Toyota Camry"
+                style="
+                  width: 100%;
+                  height: 200px;
+                  object-fit: cover;
+                  border-radius: var(--radius);
+                  margin-bottom: 1rem;
+                "
+              />
+              <h3>Toyota Camry</h3>
+              <p>Sedan premium dengan kenyamanan dan keamanan terdepan.</p>
+              <p
+                style="
+                  font-size: 1.5rem;
+                  font-weight: 700;
+                  color: var(--primary);
+                  margin: 1rem 0;
+                "
+              >
+                Rp 650.000.000
+              </p>
+              <a href="cars.html" class="btn btn-primary">Lihat Detail</a>
+            </div>
+
+            <div class="card">
+              <img
+                src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                alt="BMW X5"
+                style="
+                  width: 100%;
+                  height: 200px;
+                  object-fit: cover;
+                  border-radius: var(--radius);
+                  margin-bottom: 1rem;
+                "
+              />
+              <h3>BMW X5</h3>
+              <p>SUV mewah dengan performa luar biasa dan desain elegan.</p>
+              <p
+                style="
+                  font-size: 1.5rem;
+                  font-weight: 700;
+                  color: var(--primary);
+                  margin: 1rem 0;
+                "
+              >
+                Rp 1.200.000.000
+              </p>
+              <a href="cars.html" class="btn btn-primary">Lihat Detail</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Why Choose Us Section -->
+      <section class="section" style="background-color: var(--muted)">
+        <div class="container">
+          <h2
+            class="text-center mb-4"
+            style="font-size: 2.5rem; color: var(--primary)"
+          >
+            Mengapa Memilih Z & Y?
+          </h2>
+          <div class="grid grid-4">
+            <div class="text-center">
+              <i
+                class="fas fa-award"
+                style="
+                  font-size: 3rem;
+                  color: var(--secondary);
+                  margin-bottom: 1rem;
+                "
+              ></i>
+              <h3>Kualitas Terjamin</h3>
+              <p>
+                Semua mobil telah melalui inspeksi ketat dan bergaransi resmi.
+              </p>
+            </div>
+
+            <div class="text-center">
+              <i
+                class="fas fa-handshake"
+                style="
+                  font-size: 3rem;
+                  color: var(--secondary);
+                  margin-bottom: 1rem;
+                "
+              ></i>
+              <h3>Pelayanan Prima</h3>
+              <p>Tim profesional siap membantu Anda menemukan mobil impian.</p>
+            </div>
+
+            <div class="text-center">
+              <i
+                class="fas fa-credit-card"
+                style="
+                  font-size: 3rem;
+                  color: var(--secondary);
+                  margin-bottom: 1rem;
+                "
+              ></i>
+              <h3>Kredit Mudah</h3>
+              <p>Proses kredit cepat dengan bunga kompetitif dan DP ringan.</p>
+            </div>
+
+            <div class="text-center">
+              <i
+                class="fas fa-tools"
+                style="
+                  font-size: 3rem;
+                  color: var(--secondary);
+                  margin-bottom: 1rem;
+                "
+              ></i>
+              <h3>After Sales</h3>
+              <p>
+                Layanan purna jual terbaik dengan bengkel resmi berpengalaman.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>Z & Y Dealer Mobil</h3>
+            <p>
+              Dealer mobil terpercaya dengan pengalaman lebih dari 15 tahun
+              melayani kebutuhan otomotif Anda.
+            </p>
+          </div>
+
+          <div class="footer-section">
+            <h3>Layanan Kami</h3>
+            <a href="cars.html">Penjualan Mobil Baru</a>
+            <a href="cars.html">Mobil Bekas Berkualitas</a>
+            <a href="reservation.html">Test Drive</a>
+            <a href="contact.html">Konsultasi Kredit</a>
+          </div>
+
+          <div class="footer-section">
+            <h3>Kontak</h3>
+            <p>
+              <i class="fas fa-map-marker-alt"></i> Jl. Sudirman No. 123,
+              Jakarta Pusat
+            </p>
+            <p><i class="fas fa-phone"></i> (021) 1234-5678</p>
+            <p><i class="fas fa-envelope"></i> info@zydealermobil.com</p>
+          </div>
+
+          <div class="footer-section">
+            <h3>Ikuti Kami</h3>
+            <div style="display: flex; gap: 1rem">
+              <a href="#" style="color: var(--secondary); font-size: 1.5rem"
+                ><i class="fab fa-facebook"></i
+              ></a>
+              <a href="#" style="color: var(--secondary); font-size: 1.5rem"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a href="#" style="color: var(--secondary); font-size: 1.5rem"
+                ><i class="fab fa-youtube"></i
+              ></a>
+              <a href="#" style="color: var(--secondary); font-size: 1.5rem"
+                ><i class="fab fa-tiktok"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>
+            &copy; 2024 Z & Y Dealer Mobil. Semua hak dilindungi undang-undang.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a
+      href="https://wa.me/6281234567890?text=Halo%20Z%26Y%2C%20saya%20tertarik%20dengan%20mobil%20Anda"
+      class="whatsapp-float"
+      target="_blank"
+    >
+      <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+  </body>
+</html>
